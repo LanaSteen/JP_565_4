@@ -5,6 +5,7 @@
     <Project Path="University.Domain/University.Domain.csproj" Id="7173e3b0-a3aa-44a5-bb84-94c3c7a3ba6a" />
     <Project Path="University.Infrastructure/University.Infrastructure.csproj" Id="8af4276a-0a92-47e9-b80c-a00ccff4c7f3" />
   </Folder>
+  <Project Path="ADO.NET/ADO.NET.csproj" Id="a9c1945b-c6c9-4558-b0af-ab8f0ed5906c" />
   <Project Path="Lesson1/Lesson1.csproj" />
   <Project Path="Lesson10/Lesson10.csproj" Id="b83ce213-91be-44d1-be81-c98a9e0ea8fd" />
   <Project Path="Lesson11/Lesson11.csproj" Id="142f7d34-41c1-437a-aaf7-4f5ccef4c3b9" />
