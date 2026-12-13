@@ -1,6 +1,12 @@
-﻿using ADO.NET.Models;
-using ADO.NET.Repositories;
+﻿using ADO.NET.Menus;
+using ADO.NET.Models.Entities;
+using ADO.NET.Profiles;
+using ADO.NET.Repositories.Implementations;
+using ADO.NET.Services.Implementations;
+using AutoMapper;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Logging.Abstractions;
+using MapperConfig = AutoMapper.MapperConfiguration;
 
 namespace ADO.NET
 {
@@ -8,47 +14,17 @@ namespace ADO.NET
 	{
 		static void Main(string[] args)
 		{
-
-
 			StudentsRepository studentsRepository = new StudentsRepository();
 
-
-			//// read
-			var students = studentsRepository.GetAllStudents();
-			foreach (var item in students)
+			IMapper mapper = new MapperConfig(cfg =>
 			{
-				Console.WriteLine(item);
-			}
+				cfg.AddProfile<StudentProfile>();
+			}, NullLoggerFactory.Instance).CreateMapper();
 
+			StudentService studentService = new StudentService(studentsRepository, mapper);
+			StudentMenu stMenu = new StudentMenu(studentService);
 
-			Console.WriteLine("Enter id to find student:");
-			int findId = int.Parse(Console.ReadLine());
-
-			var student = studentsRepository.GetStudentById(findId);
-
-			Console.WriteLine(student);
-
-
-
-			////// read by id
-
-
-
-			// add
-			Student newStudent = new();
-
-			newStudent.FirstName= Console.ReadLine();
-			newStudent.LastName = Console.ReadLine();
-			newStudent.Age = int.Parse(Console.ReadLine());
-			newStudent.Email = Console.ReadLine();
-
-			int rowefectednumber =studentsRepository.AddStudent(newStudent);
-
-			Console.WriteLine($"Rows affected: {rowefectednumber}");
-
-			//dry
-
+			stMenu.ShowMenu();
 		}
-
 	}
 }

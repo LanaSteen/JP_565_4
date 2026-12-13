@@ -1,12 +1,13 @@
-﻿using ADO.NET.Models;
+﻿using ADO.NET.Models.Entities;
+using ADO.NET.Repositories.Interfaces;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ADO.NET.Repositories
+namespace ADO.NET.Repositories.Implementations
 {
-	internal class StudentsRepository
+	internal class StudentsRepository : IStudentsRepository
 	{
 		string connectionString = "Server=LAPTOP-HE9JLDVE; Database=School; Trusted_Connection=True; TrustServerCertificate=True;";
 
@@ -92,6 +93,34 @@ namespace ADO.NET.Repositories
 
 			connection.Open();
 
+			int rowsAffected = command.ExecuteNonQuery();
+			return rowsAffected;
+		}
+
+
+		public int UpdateStudent(Student student)
+		{
+			using var connection = new SqlConnection(connectionString);
+			var query = "update Students set FirstName = @FirstName, LastName = @LastName, Age = @Age, Email = @Email where Id = @Id";
+			using var command = new SqlCommand(query, connection);
+			command.Parameters.AddWithValue("@Id", student.Id);
+			command.Parameters.AddWithValue("@FirstName", student.FirstName);
+			command.Parameters.AddWithValue("@LastName", student.LastName);
+			command.Parameters.AddWithValue("@Age", student.Age);
+			command.Parameters.AddWithValue("@Email", student.Email);
+			connection.Open();
+			int rowsAffected = command.ExecuteNonQuery();
+			return rowsAffected;
+		}
+
+
+		public int DeleteStudent(int id)
+		{
+			using var connection = new SqlConnection(connectionString);
+			var query = "delete from Students where Id = @Id";
+			using var command = new SqlCommand(query, connection);
+			command.Parameters.AddWithValue("@Id", id);
+			connection.Open();
 			int rowsAffected = command.ExecuteNonQuery();
 			return rowsAffected;
 		}
