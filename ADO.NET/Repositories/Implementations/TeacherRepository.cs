@@ -13,7 +13,8 @@ namespace ADO.NET.Repositories.Implementations
 
 
 
-		public List<Teacher> GetAllStudents()
+
+		public List<Teacher> GetAllTeachers()
 		{
 			List<Teacher> teachers = new List<Teacher>();
 			using var connection = new SqlConnection(connectionString);
@@ -77,7 +78,8 @@ namespace ADO.NET.Repositories.Implementations
 
 
 
-		public int AddStudent(Teacher teacher)
+
+		public int AddTeacher(Teacher teacher)
 		{
 			using var connection = new SqlConnection(connectionString);
 			////cudi versia
@@ -99,7 +101,8 @@ namespace ADO.NET.Repositories.Implementations
 
 
 
-		public int UpdateStudent(Teacher teacher)
+
+		public int UpdateTeacher(Teacher teacher)
 		{
 			using var connection = new SqlConnection(connectionString);
 			var query = "update Teachers set FirstName = @FirstName, LastName = @LastName where Id = @Id";
