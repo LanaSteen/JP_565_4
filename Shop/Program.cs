@@ -1,6 +1,8 @@
 ﻿using Shop.Data;
+using Shop.Menus;
 using Shop.Models.Entities;
 using Shop.Repository;
+using Shop.Services;
 
 namespace Shop
 {
@@ -11,22 +13,11 @@ namespace Shop
 			
 			ShopDbContext context = new ShopDbContext();
 			ProductReoisitory productReoisitory = new ProductReoisitory(context);
-			//Product product = new Product()
-			//{
-			//	Title = "Laptop",
-			//	Price = 3000,
-			//	IsAvelable = true,
-			//	CategoryId = 1
-			//};
 
-			//productReoisitory.AddProduct(product);
+			ProductService productService = new ProductService(productReoisitory);
+			ProductMenu productMenu = new ProductMenu(productService);
+			productMenu.ShowMenu();
 
-
-			var products = productReoisitory.GetAllProducts();
-			foreach (var item in products)
-			{
-				Console.WriteLine(item);
-			}
 		}
 	}
 }
