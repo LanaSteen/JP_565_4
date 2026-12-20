@@ -9,18 +9,20 @@ namespace ADO.NET.Repositories.Implementations
 {
 	internal class TeacherRepository : ITeacherRepository
 	{
-		string connectionString = "Server=LAPTOP-HE9JLDVE; Database=School; Trusted_Connection=True; TrustServerCertificate=True;";
+		private readonly string _connectionString;
 
 
-
+		public TeacherRepository(string connectionString)
+		{
+			_connectionString = connectionString;
+		}
 
 		public List<Teacher> GetAllTeachers()
 		{
 			List<Teacher> teachers = new List<Teacher>();
-			using var connection = new SqlConnection(connectionString);
+			using var connection = new SqlConnection(_connectionString);
 
 			using var command = new SqlCommand("select * from Teachers", connection);
-
 
 			connection.Open();
 
@@ -28,13 +30,6 @@ namespace ADO.NET.Repositories.Implementations
 
 			while (reader.Read())
 			{
-				//int Id = reader.GetInt32(0);
-				//int id = int.Parse(reader["Id"].ToString());
-				//int id = Convert.ToInt32(reader["Id"]);
-				//string firstName = reader["FirstName"].ToString();
-				//string lastName = reader["LastName"].ToString();
-				//int age = Convert.ToInt32(reader["Age"]);
-				//string email = reader["Email"].ToString();
 				teachers.Add(MapTeacher(reader));
 
 			}
@@ -53,7 +48,7 @@ namespace ADO.NET.Repositories.Implementations
 			var query = "select * from Teachers where id = @Id";
 
 
-			using var connection = new SqlConnection(connectionString);
+			using var connection = new SqlConnection(_connectionString);
 			using var command = new SqlCommand(query, connection);
 			command.Parameters.AddWithValue("@Id", id);
 
@@ -64,12 +59,6 @@ namespace ADO.NET.Repositories.Implementations
 			if (reader.Read())
 			{
 				return MapTeacher(reader);
-				//int id = Convert.ToInt32(reader["Id"]);
-				//string firstName = reader["FirstName"].ToString();
-				//string lastName = reader["LastName"].ToString();
-				//int age = Convert.ToInt32(reader["Age"]);
-				//string email = reader["Email"].ToString();
-				//Console.WriteLine($"Found student: {firstName} {lastName}, Age: {age}, Email: {email}");
 			}
 
 			return null;
@@ -81,7 +70,7 @@ namespace ADO.NET.Repositories.Implementations
 
 		public int AddTeacher(Teacher teacher)
 		{
-			using var connection = new SqlConnection(connectionString);
+			using var connection = new SqlConnection(_connectionString);
 			////cudi versia
 
 			//using var command = new SqlCommand(
@@ -104,7 +93,7 @@ namespace ADO.NET.Repositories.Implementations
 
 		public int UpdateTeacher(Teacher teacher)
 		{
-			using var connection = new SqlConnection(connectionString);
+			using var connection = new SqlConnection(_connectionString);
 			var query = "update Teachers set FirstName = @FirstName, LastName = @LastName where Id = @Id";
 			using var command = new SqlCommand(query, connection);
 			command.Parameters.AddWithValue("@Id", teacher.Id);
@@ -119,7 +108,7 @@ namespace ADO.NET.Repositories.Implementations
 
 		public int DeleteTeacher(int id)
 		{
-			using var connection = new SqlConnection(connectionString);
+			using var connection = new SqlConnection(_connectionString);
 			var query = "delete from Teachers where Id = @Id";
 			using var command = new SqlCommand(query, connection);
 			command.Parameters.AddWithValue("@Id", id);

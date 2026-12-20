@@ -5,6 +5,7 @@ using ADO.NET.Repositories.Implementations;
 using ADO.NET.Services.Implementations;
 using AutoMapper;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using MapperConfig = AutoMapper.MapperConfiguration;
 
@@ -14,7 +15,22 @@ namespace ADO.NET
 	{
 		static void Main(string[] args)
 		{
-			StudentsRepository studentsRepository = new StudentsRepository();
+
+			///// ++ packages for appsettings.json
+			///
+			//Microsoft.Extensions.Configuration.Json  
+			//Microsoft.Extensions.Configuration
+
+
+
+			var config = new ConfigurationBuilder()
+			.SetBasePath(Directory.GetCurrentDirectory())
+			.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+			.Build();
+			
+			string connectionString = config.GetConnectionString("DefaultConnection");
+
+			StudentsRepository studentsRepository = new StudentsRepository(connectionString);
 
 			IMapper mapper = new MapperConfig(cfg =>
 			{
