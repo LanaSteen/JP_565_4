@@ -19,6 +19,12 @@
     <Project Path="University.Domain/University.Domain.csproj" Id="7173e3b0-a3aa-44a5-bb84-94c3c7a3ba6a" />
     <Project Path="University.Infrastructure/University.Infrastructure.csproj" Id="8af4276a-0a92-47e9-b80c-a00ccff4c7f3" />
   </Folder>
+  <Folder Name="/TravelApp/">
+    <Project Path="Travel.Application/Travel.Application.csproj" Id="6eb40fd8-938d-471e-884e-ec3ce973b4ad" />
+    <Project Path="Travel.Domain/Travel.Domain.csproj" Id="8b204c98-2422-4033-8f34-bd218300a519" />
+    <Project Path="Travel.Infrastructure/Travel.Infrastructure.csproj" Id="5d38803b-c6ef-418c-8a7f-535d926ee63d" />
+    <Project Path="Travel.UI/Travel.UI.csproj" Id="5aa226cb-e108-42b5-b305-4cc98a6d4743" />
+  </Folder>
   <Project Path="ADO.NET/ADO.NET.csproj" Id="a9c1945b-c6c9-4558-b0af-ab8f0ed5906c" />
   <Project Path="EF/EF.csproj" Id="30c55f7b-04ee-49f7-a1f3-5d86aa9ddc36" />
   <Project Path="EF2/EF2.csproj" Id="9e11214d-5ab5-44b0-9479-77fc9804c918" />
